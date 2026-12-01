@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crash-error
+  namespace: project6
+
+spec:
+  containers:
+    - name: crash-container
+      image: busybox:latest
+      command: ["/bin/sh", "-c", "sleep 3600"]
+
+# exit 1 replaced to solve crash error to sleep 3600

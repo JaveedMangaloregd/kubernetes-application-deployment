@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-error
+  namespace: project6
+
+spec:
+  containers:
+    - name: config-container
+      image: nginx:latest
+
+      envFrom:
+        - configMapRef:
+            name: missing-config

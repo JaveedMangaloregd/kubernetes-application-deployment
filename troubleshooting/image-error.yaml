@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-error
+  namespace: project6
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: image-error
+
+  template:
+    metadata:
+      labels:
+        app: image-error
+
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+# replaced image: nginx:this-image-is-not-exist to image: nginx:latest to solve image pull back

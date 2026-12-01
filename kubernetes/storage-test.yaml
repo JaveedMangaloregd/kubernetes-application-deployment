@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storage-test
+  namespace: project6
+
+spec:
+  containers:
+    - name: storage-container
+      image: busybox:latest
+
+      command:
+        - sleep
+        - "3600"
+
+      volumeMounts:
+        - name: persistent-storage
+          mountPath: /data
+
+  volumes:
+    - name: persistent-storage
+      persistentVolumeClaim:
+        claimName: flask-pvc

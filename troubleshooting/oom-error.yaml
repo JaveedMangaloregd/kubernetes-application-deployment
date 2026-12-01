@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oom-error
+  namespace: project6
+
+spec:
+  containers:
+    - name: memory-container
+      image: python:3.12-slim
+
+      command:
+        - python
+        - -c
+        - |
+          data = []
+          while True:
+              data.append("A" * 1024 * 1024)
+
+      resources:
+        limits:
+          memory: "64Mi"
